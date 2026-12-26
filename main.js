@@ -1,7 +1,54 @@
 (window.tuTienMods ??= []).push({
   id: 'da_sac',
   ready(tt, mod) {
-    if (mod.options.giao_dien !== 'tu_phoi') return;
+    if (mod.options.giao_dien === 'goc') return;
+    const root = document.documentElement;
+    const base = getComputedStyle(root);
+    const rgbName = key => `--ui-${key}-rgb`;
+    const channels = key => base.getPropertyValue(rgbName(key)).split(',').map(Number);
+
+    // Game vẽ địa hình, chữ và dấu mốc trên cùng một canvas. Đổi độ sáng
+    // giấy → nền, mực → chữ, giữ phần màu riêng của từng dấu mốc.
+    let matrix;
+    if (mod.options.ban_do) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('width', '0');
+      svg.setAttribute('height', '0');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.style.position = 'absolute';
+      svg.innerHTML = `<filter id="da-sac-map" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix"/>
+      </filter>`;
+      matrix = svg.querySelector('feColorMatrix');
+      document.body.append(svg);
+      const style = document.createElement('style');
+      style.textContent = '#map > canvas { filter: url(#da-sac-map); }';
+      document.head.append(style);
+    }
+
+    function updateMap() {
+      if (!matrix) return;
+      const paper = channels('paper');
+      const surface = channels('surface');
+      const ink = channels('ink');
+      // Chuẩn hóa sắc vàng của giấy gốc trước khi tính độ sáng và độ bão hòa.
+      const parchment = [222, 209, 186];
+      const weights = [.3, .5, .2];
+      const rows = parchment.map((_, i) => {
+        const dark = (paper[i] * .65 + surface[i] * .35) / 255;
+        const light = ink[i] / 255;
+        const slope = (dark - light) / .86;
+        const saturation = 1.15;
+        const coefficients = weights.map((weight, j) =>
+          (weight * (slope - saturation) + (i === j ? saturation : 0)) * 255 / parchment[j]);
+        return [...coefficients, 0, dark - slope].join(' ');
+      });
+      matrix.setAttribute('values', `${rows.join(' ')} 0 0 0 1 0`);
+    }
+    if (mod.options.giao_dien !== 'tu_phoi') {
+      updateMap();
+      return;
+    }
 
     const storageKey = 'mod:da_sac:palette';
     const labels = {
@@ -11,15 +58,11 @@
     };
     // Khi tăng tương phản, game dùng màu chữ chính cho cả ba cấp chữ.
     const keys = Object.keys(labels).filter(key => !mod.options.tuong_phan || !['ink-soft', 'muted'].includes(key));
-    const root = document.documentElement;
-    const base = getComputedStyle(root);
     const defaults = {};
-    const rgbName = key => `--ui-${key}-rgb`;
     const valid = value => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
     const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
     for (const key of keys) {
-      const channels = base.getPropertyValue(rgbName(key)).split(',');
-      defaults[key] = '#' + channels.map(n => Number(n).toString(16).padStart(2, '0')).join('');
+      defaults[key] = '#' + channels(key).map(n => n.toString(16).padStart(2, '0')).join('');
     }
 
     function readable(colors) {
@@ -47,6 +90,7 @@
         if (saved[key]) root.style.setProperty(rgbName(key), rgb(saved[key]).join(', '));
         else root.style.removeProperty(rgbName(key));
       }
+      updateMap();
     }
     apply();
 

@@ -27,6 +27,12 @@ Mod giao diện cho **Vạn Kiếp Tu Tiên (Myriad Fates: Path to Immortality)*
 
 **Tăng tương phản** làm viền rõ hơn, bỏ độ trong của khung bản đồ và dùng màu chữ chính cho cả chữ phụ và chữ mờ. Tùy chọn này không áp dụng cho Giấy gốc.
 
+## Bản đồ tối
+
+**Bản đồ theo giao diện** bật sẵn. Nền đất, biển, núi rừng và tên địa danh đổi màu theo giao diện. Trong **Tự phối**, chỉnh **Nền**, **Thẻ và ô nhập** và **Chữ chính**, rồi nhấn **Lưu và áp dụng** để đổi màu bản đồ ngay. Ký hiệu nhân vật, sự kiện và địa điểm vẫn phân biệt bằng màu.
+
+Muốn dùng giao diện tối nhưng giữ bản đồ sáng, tắt **Bản đồ theo giao diện** rồi nhấn **Tải lại**. Chọn **Giấy gốc** để khôi phục cả giao diện lẫn bản đồ gốc.
+
 ## Tự phối màu trong game
 
 1. Chọn **Tự phối · Màu của bạn** trong tùy chọn của Dạ Sắc và nhấn **Tải lại**.
@@ -40,4 +46,4 @@ Nếu không lưu được, kiểm tra mã màu và độ tương phản: chữ 
 
 Tắt **Dạ Sắc** trong **Cấu hình → Mods** rồi tải lại. Để gỡ, dùng **Gỡ** nếu cài trong game hoặc xóa đúng tệp ZIP/thư mục của mod nếu cài thủ công.
 
-Mod thay màu giao diện, không đổi tranh, bản đồ thế giới hay hiệu ứng chiến đấu. Nếu màu hiển thị khác dự kiến, thử tắt các mod giao diện khác và tải lại.
+Mod chỉ đổi cách hiển thị, không thay dữ liệu bản đồ, vị trí địa danh hay luật di chuyển. Nếu màu hiển thị khác dự kiến, thử tắt các mod giao diện khác và tải lại.

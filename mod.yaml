@@ -1,6 +1,6 @@
 id: da_sac
 name: Dạ Sắc
-version: 1.1.0
+version: 1.2.0
 api_version: 1
 devices: [desktop]
 description: >-
@@ -32,6 +32,11 @@ options:
       trang_lam: [trang-lam.css, dem.css, tuong-phan.css]
       tram_huong: [tram-huong.css, dem.css, tuong-phan.css]
       tu_phoi: [mac-ngoc.css, dem.css, tuong-phan.css, tu-phoi.css]
+  - key: ban_do
+    label: Bản đồ theo giao diện
+    hint: Đổi màu địa hình và chữ trên bản đồ theo chủ đề tối. Tắt để giữ bản đồ giấy sáng.
+    type: bool
+    default: true
   - key: tuong_phan
     label: Tăng tương phản
     hint: Chỉ dùng cho giao diện tối. Làm sáng chữ phụ, đậm viền và bỏ độ trong của khung trên bản đồ.
