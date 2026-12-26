@@ -1,0 +1,41 @@
+id: da_sac
+name: Dạ Sắc
+version: 1.1.0
+api_version: 1
+devices: [desktop]
+description: >-
+  Chọn giao diện rồi tải lại game. Với Tự phối, mở Bảng màu Dạ Sắc sau khi tải lại
+  để chọn màu, xem trước và lưu. Chọn Giấy gốc để trở lại giao diện ban đầu.
+script: main.js
+
+styles:
+  - mac-ngoc.css
+  - trang-lam.css
+  - tram-huong.css
+  - dem.css
+  - tuong-phan.css
+  - tu-phoi.css
+
+options:
+  - key: giao_dien
+    label: Giao diện
+    type: choice
+    default: mac_ngoc
+    choices:
+      - { value: mac_ngoc, label: Mặc Ngọc · Xanh ngọc }
+      - { value: trang_lam, label: Trăng Lam · Xanh đêm }
+      - { value: tram_huong, label: Trầm Hương · Nâu ấm }
+      - { value: tu_phoi, label: Tự phối · Màu của bạn }
+      - { value: goc, label: Giấy gốc · Sáng }
+    files:
+      mac_ngoc: [mac-ngoc.css, dem.css, tuong-phan.css]
+      trang_lam: [trang-lam.css, dem.css, tuong-phan.css]
+      tram_huong: [tram-huong.css, dem.css, tuong-phan.css]
+      tu_phoi: [mac-ngoc.css, dem.css, tuong-phan.css, tu-phoi.css]
+  - key: tuong_phan
+    label: Tăng tương phản
+    hint: Chỉ dùng cho giao diện tối. Làm sáng chữ phụ, đậm viền và bỏ độ trong của khung trên bản đồ.
+    type: bool
+    default: false
+    files:
+      'true': [tuong-phan.css]

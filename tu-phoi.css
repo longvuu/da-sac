@@ -1,0 +1,66 @@
+.hud-khung.mod-panel:has(.ds-editor) {
+  align-self: flex-end;
+  width: min(560px, calc(100vw - 32px));
+  overflow-x: clip;
+}
+
+.ds-editor {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ds-preview {
+  padding: 12px;
+  background: var(--ds-paper);
+  color: var(--ds-ink);
+  border: 1px solid var(--ds-accent);
+}
+
+.ds-preview strong { color: var(--ds-accent); }
+.ds-preview span { color: var(--ds-ink-soft, var(--ds-ink)); }
+.ds-preview small { color: var(--ds-muted, var(--ds-ink)); }
+.ds-preview div {
+  background: var(--ds-surface);
+  padding: 6px;
+  margin-block: 6px;
+}
+.ds-preview b:nth-child(1) { color: var(--ds-jade); }
+.ds-preview b:nth-child(2) { color: var(--ds-gold); }
+.ds-preview b:nth-child(3) { color: var(--ds-orange); }
+.ds-preview b:nth-child(4) { color: var(--ds-rose); }
+
+.ds-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  gap: 8px 16px;
+}
+
+.ds-fields > div {
+  display: grid;
+  align-items: center;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr) 36px 82px;
+}
+
+.ds-fields input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  padding: 2px;
+  text-align: center;
+  font: 14px monospace;
+  color: var(--ui-ink);
+  border: 1px solid var(--ui-line-strong);
+  background: var(--ui-surface);
+}
+
+.ds-fields input[type=color] { cursor: pointer; }
+.ds-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ds-editor .ds-actions button { margin: 0; }

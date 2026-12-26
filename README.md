@@ -1,0 +1,43 @@
+# Dạ Sắc
+
+Mod giao diện cho **Vạn Kiếp Tu Tiên (Myriad Fates: Path to Immortality)**. Chọn một trong ba bảng màu tối hoặc tự phối màu ngay trong game. Không thay đổi chỉ số, lối chơi hay tệp lưu nhân vật.
+
+**[Tải da_sac.zip bản mới nhất](https://github.com/longvuu/da-sac/releases/latest/download/da_sac.zip)** · [Các phiên bản](https://github.com/longvuu/da-sac/releases)
+
+## Cài đặt
+
+1. Tải `da_sac.zip` ở liên kết trên. Không cần giải nén.
+2. Trong game, mở **Cấu hình → Mods → Cài mod → Chọn tệp .zip / .js**. Chọn `da_sac.zip` và xác nhận **Cài**.
+3. Bật **Dạ Sắc** rồi nhấn **Tải lại**.
+4. Vào lại **Cấu hình → Mods**, nhấn tên **Dạ Sắc** để mở **Tùy chọn**. Chọn giao diện và nhấn **Tải lại** khi đổi chế độ.
+
+**Cài thủ công trên Windows:** thay cho bước 2, đặt `da_sac.zip` vào thư mục `mods` cạnh `MyriadFates.exe`, rồi mở lại game. Nếu dùng mã nguồn, đặt các tệp ở `mods/da_sac/` sao cho có `mods/da_sac/mod.yaml`. Không cài cùng lúc cả bản thư mục và bản ZIP.
+
+**Cập nhật:** cài lại ZIP mới bằng cùng cách đã dùng. Với bản thư mục, thay thư mục `da_sac` cũ bằng bản mới. Không cần sửa `app.asar`.
+
+## Chọn giao diện
+
+| Giao diện | Màu sắc |
+| --- | --- |
+| Mặc Ngọc | Nền xanh ngọc tối, chữ trắng ngà. Mặc định khi bật mod. |
+| Trăng Lam | Nền xanh đêm, điểm nhấn xanh nhạt. |
+| Trầm Hương | Nền nâu ấm, điểm nhấn cam đào. |
+| Tự phối | Tạo bảng màu tối riêng, bắt đầu từ Mặc Ngọc. |
+| Giấy gốc | Trở về giao diện sáng của game, giữ lại bảng màu đã lưu. |
+
+**Tăng tương phản** làm viền rõ hơn, bỏ độ trong của khung bản đồ và dùng màu chữ chính cho cả chữ phụ và chữ mờ. Tùy chọn này không áp dụng cho Giấy gốc.
+
+## Tự phối màu trong game
+
+1. Chọn **Tự phối · Màu của bạn** trong tùy chọn của Dạ Sắc và nhấn **Tải lại**.
+2. Mở **Bảng màu Dạ Sắc** từ nút **Mod** trong lúc chơi hoặc từ mục **Dạ Sắc** trên màn hình Mods.
+3. Nhấn ô màu để chọn hoặc nhập mã `#RRGGBB`, ví dụ `#A3C6FF`. Xem trước màu nền, thẻ, chữ, màu nhấn và các màu trạng thái ở đầu bảng. Tắt **Tăng tương phản** để chỉnh riêng chữ phụ và chữ mờ.
+4. Nhấn **Lưu và áp dụng** để đổi màu ngay, không phải tải lại. Đóng bảng khi chưa lưu để hủy thay đổi. Muốn quay về Mặc Ngọc, nhấn **Đặt lại** rồi **Lưu và áp dụng**.
+
+Nếu không lưu được, kiểm tra mã màu và độ tương phản: chữ chính và màu nhấn phải sáng hơn cả nền lẫn thẻ với tỷ lệ ít nhất **3:1**. Bảng màu được lưu riêng trên máy hoặc trình duyệt hiện tại, không nằm trong tệp lưu nhân vật.
+
+## Tắt hoặc gỡ
+
+Tắt **Dạ Sắc** trong **Cấu hình → Mods** rồi tải lại. Để gỡ, dùng **Gỡ** nếu cài trong game hoặc xóa đúng tệp ZIP/thư mục của mod nếu cài thủ công.
+
+Mod thay màu giao diện, không đổi tranh, bản đồ thế giới hay hiệu ứng chiến đấu. Nếu màu hiển thị khác dự kiến, thử tắt các mod giao diện khác và tải lại.
