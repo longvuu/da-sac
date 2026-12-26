@@ -34,10 +34,12 @@
       // Chuẩn hóa sắc vàng của giấy gốc trước khi tính độ sáng và độ bão hòa.
       const parchment = [222, 209, 186];
       const weights = [.3, .5, .2];
+      // Tăng tương phản tên địa danh trên màn hình cảm ứng mà không thêm lớp lọc.
+      const inkLevel = matchMedia('(pointer: coarse)').matches ? .22 : .14;
       const rows = parchment.map((_, i) => {
         const dark = (paper[i] * .65 + surface[i] * .35) / 255;
         const light = ink[i] / 255;
-        const slope = (dark - light) / .86;
+        const slope = (dark - light) / (1 - inkLevel);
         const saturation = 1.15;
         const coefficients = weights.map((weight, j) =>
           (weight * (slope - saturation) + (i === j ? saturation : 0)) * 255 / parchment[j]);
@@ -105,10 +107,12 @@
             <small>Chưa mở khóa</small>
           </div>
           <div class="ds-fields"></div>
-          <div role="status"></div>
-          <div class="ds-actions">
-            <button type="button" class="nut-chinh">Lưu và áp dụng</button>
-            <button type="button">Đặt lại</button>
+          <div class="ds-footer">
+            <div role="status"></div>
+            <div class="ds-actions">
+              <button type="button" class="nut-chinh">Lưu và áp dụng</button>
+              <button type="button">Đặt lại</button>
+            </div>
           </div>
         </div>`;
       const fields = el.querySelector('.ds-fields');
@@ -118,7 +122,7 @@
       const controls = {};
       for (const key of keys) {
         const label = document.createElement('div');
-        label.innerHTML = `<label for="ds-${key}">${labels[key]}</label><input id="ds-${key}" type="color"><input type="text" aria-label="Mã màu ${labels[key]}" maxlength="7" spellcheck="false" autocomplete="off">`;
+        label.innerHTML = `<label for="ds-${key}">${labels[key]}</label><input id="ds-${key}" type="color"><input type="text" aria-label="Mã màu ${labels[key]}" maxlength="7" spellcheck="false" autocomplete="off" autocapitalize="off" enterkeyhint="done">`;
         fields.append(label);
         const [picker, hex] = label.querySelectorAll('input');
         controls[key] = { picker, hex };

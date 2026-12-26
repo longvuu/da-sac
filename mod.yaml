@@ -1,8 +1,8 @@
 id: da_sac
 name: Dạ Sắc
-version: 1.2.0
+version: 1.3.0
 api_version: 1
-devices: [desktop]
+devices: [mobile, desktop]
 description: >-
   Chọn giao diện rồi tải lại game. Với Tự phối, mở Bảng màu Dạ Sắc sau khi tải lại
   để chọn màu, xem trước và lưu. Chọn Giấy gốc để trở lại giao diện ban đầu.
@@ -34,7 +34,7 @@ options:
       tu_phoi: [mac-ngoc.css, dem.css, tuong-phan.css, tu-phoi.css]
   - key: ban_do
     label: Bản đồ theo giao diện
-    hint: Đổi màu địa hình và chữ trên bản đồ theo chủ đề tối. Tắt để giữ bản đồ giấy sáng.
+    hint: Đổi màu địa hình và chữ theo chủ đề tối. Nếu kéo bản đồ bị chậm, tắt để dùng bản đồ giấy sáng.
     type: bool
     default: true
   - key: tuong_phan

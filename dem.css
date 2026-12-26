@@ -42,6 +42,9 @@
   color: var(--ui-ink);
 }
 
+/* Tranh nền rộng hơn màn hình không được kéo lệch nội dung khi xoay máy. */
+.mo-dau { overflow: clip; }
+
 .mo-dau-mat-troi {
   background: radial-gradient(circle, rgba(var(--ui-gold-rgb), .4), rgba(var(--ui-gold-rgb), .23) 60%, transparent 72%);
 }

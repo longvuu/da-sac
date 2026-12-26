@@ -2,9 +2,23 @@
 
 Mod giao diện cho **Vạn Kiếp Tu Tiên (Myriad Fates: Path to Immortality)**. Chọn một trong ba bảng màu tối hoặc tự phối màu ngay trong game. Không thay đổi chỉ số, lối chơi hay tệp lưu nhân vật.
 
-**[Tải da_sac.zip bản mới nhất](https://github.com/longvuu/da-sac/releases/latest/download/da_sac.zip)** · [Các phiên bản](https://github.com/longvuu/da-sac/releases)
+## Cài nhanh bằng link trên điện thoại và máy tính
 
-## Cài đặt
+Sao chép đường dẫn dưới đây, không cần mở link hay tải ZIP thủ công:
+
+```text
+https://raw.githubusercontent.com/longvuu/da-sac/main/da-sac
+```
+
+1. Trong game, mở **Cấu hình → Mods → Cài mod**.
+2. Dán link vào ô **Dán link tới .zip / .js**, nhấn **Cài** và xác nhận **Cài Dạ Sắc**.
+3. Bật **Dạ Sắc** rồi nhấn **Tải lại**. Nhấn tên mod để chọn giao diện.
+
+Game tự tải cả gói từ link không đuôi. Để cập nhật, chọn **Kiểm bản mới** trong mục Mods. Không cài thêm bản ZIP hay thư mục nếu đã dùng link. Nếu đang dùng thư mục `mods/da_sac/` trên Windows, hãy dùng một cách cài duy nhất.
+
+## Cài bằng tệp ZIP
+
+**[Tải da_sac.zip bản mới nhất](https://github.com/longvuu/da-sac/releases/latest/download/da_sac.zip)** · [Các phiên bản](https://github.com/longvuu/da-sac/releases)
 
 1. Tải `da_sac.zip` ở liên kết trên. Không cần giải nén.
 2. Trong game, mở **Cấu hình → Mods → Cài mod → Chọn tệp .zip / .js**. Chọn `da_sac.zip` và xác nhận **Cài**.
@@ -32,6 +46,8 @@ Mod giao diện cho **Vạn Kiếp Tu Tiên (Myriad Fates: Path to Immortality)*
 **Bản đồ theo giao diện** bật sẵn. Nền đất, biển, núi rừng và tên địa danh đổi màu theo giao diện. Trong **Tự phối**, chỉnh **Nền**, **Thẻ và ô nhập** và **Chữ chính**, rồi nhấn **Lưu và áp dụng** để đổi màu bản đồ ngay. Ký hiệu nhân vật, sự kiện và địa điểm vẫn phân biệt bằng màu.
 
 Muốn dùng giao diện tối nhưng giữ bản đồ sáng, tắt **Bản đồ theo giao diện** rồi nhấn **Tải lại**. Chọn **Giấy gốc** để khôi phục cả giao diện lẫn bản đồ gốc.
+
+**Trên điện thoại:** tên địa danh được tăng tương phản. Nếu kéo hoặc thu phóng bản đồ bị chậm, hãy tắt **Bản đồ theo giao diện**. Bảng màu hỗ trợ cả màn hình dọc và ngang. Khi màn hình thấp, cuộn xuống cuối bảng để lưu.
 
 ## Tự phối màu trong game
 

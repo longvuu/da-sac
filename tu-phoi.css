@@ -1,10 +1,15 @@
+/* Màn hình mở đầu nằm trên HUD (z-index: 50), kể cả khi mở bảng từ Mods. */
+#hud:has(.mo-dau) .hud-phai:has(.ds-editor) { z-index: auto; }
+#hud:has(.mo-dau) .mod-panel:has(.ds-editor) { z-index: 51; }
+
 .hud-khung.mod-panel:has(.ds-editor) {
   align-self: flex-end;
+  z-index: 2;
   width: min(560px, calc(100vw - 32px));
   overflow-x: clip;
 }
 
-.ds-editor {
+.ds-editor, .ds-footer {
   display: grid;
   gap: 12px;
   min-width: 0;
@@ -64,3 +69,47 @@
   gap: 8px;
 }
 .ds-editor .ds-actions button { margin: 0; }
+
+@media (pointer: coarse), (max-width: 600px), (max-height: 520px) {
+  /* Đặt bảng giữa màn hình, phía trên nút Mod và các khung bản đồ. */
+  .hud-phai:has(.ds-editor) { z-index: 16; }
+  .hud-khung.mod-panel:has(.ds-editor) {
+    position: fixed;
+    inset: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+           max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    margin: auto;
+    box-sizing: border-box;
+    width: auto;
+    max-width: 580px;
+    height: fit-content;
+    max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    padding: 0 12px;
+    overscroll-behavior: contain;
+    scroll-padding-block: 56px 120px;
+    background: var(--ui-paper);
+  }
+
+  .mod-panel:has(.ds-editor) .mod-panel-dau,
+  .ds-footer {
+    position: sticky;
+    z-index: 1;
+    background: var(--ui-paper);
+  }
+  .mod-panel:has(.ds-editor) .mod-panel-dau { top: 0; padding: 2px 0; }
+  .mod-panel:has(.ds-editor) .mod-panel-dau .hud-phu { display: none; }
+  .mod-panel:has(.ds-editor) .mod-nut-icon { width: 44px; height: 44px; }
+  .ds-editor, .ds-footer { gap: 8px; }
+  .ds-preview { padding: 8px; }
+  .ds-fields { gap: 6px 12px; }
+  .ds-fields > div { grid-template-columns: minmax(0, 1fr) 44px 88px; }
+  .ds-fields label { overflow-wrap: anywhere; }
+  .ds-editor .ds-fields input { height: 44px; font-size: 16px; }
+  .ds-footer { bottom: 0; padding: 8px 0; border-top: 1px solid var(--ui-line); }
+  .ds-footer [role=status] { font-size: 14px; line-height: 1.35; }
+  .ds-editor .ds-actions button { flex: 1 0 auto; min-height: 44px; padding: 4px 8px; }
+}
+
+@media (max-height: 440px) {
+  .mod-panel:has(.ds-editor) .mod-panel-dau, .ds-footer { position: static; }
+  .hud-khung.mod-panel:has(.ds-editor) { scroll-padding-block: 8px; }
+}
