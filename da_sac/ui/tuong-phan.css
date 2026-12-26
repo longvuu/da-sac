@@ -1,0 +1,8 @@
+:root {
+  --ui-panel: var(--ui-paper);
+  --ui-muted-rgb: var(--ui-ink-soft-rgb);
+  --ui-ink-soft-rgb: var(--ui-ink-rgb);
+  --ui-line-inner: rgba(var(--ui-ink-rgb), .35);
+  --ui-line: rgba(var(--ui-ink-rgb), .5);
+  --ui-line-strong: rgba(var(--ui-ink-rgb), .85);
+}

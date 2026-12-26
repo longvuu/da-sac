@@ -1,0 +1,67 @@
+/* Mỗi bảng màu chỉ khai báo bộ ba RGB. Game dùng cả màu đặc và màu pha trong suốt. */
+:root {
+  color-scheme: dark;
+  --ui-paper: rgb(var(--ui-paper-rgb));
+  --ui-surface: rgb(var(--ui-surface-rgb));
+  --ui-ink: rgb(var(--ui-ink-rgb));
+  --ui-ink-soft: rgb(var(--ui-ink-soft-rgb));
+  --ui-muted: rgb(var(--ui-muted-rgb));
+  --ui-accent: rgb(var(--ui-accent-rgb));
+  --ui-gold: rgb(var(--ui-gold-rgb));
+  --ui-jade: rgb(var(--ui-jade-rgb));
+  --ui-orange: rgb(var(--ui-orange-rgb));
+  --ui-rose: rgb(var(--ui-rose-rgb));
+  --ui-panel: rgba(var(--ui-paper-rgb), .96);
+  --ui-line: rgba(var(--ui-ink-rgb), .3);
+  --ui-line-strong: rgba(var(--ui-ink-rgb), .58);
+  --ui-line-inner: rgba(var(--ui-ink-rgb), .18);
+
+  /* Giữ thứ tự màu phẩm vật, nâng độ sáng trên giấy tối. */
+  --pham-2: #9bde8c;
+  --pham-3: #98c4ff;
+  --pham-4: #d5adff;
+  --pham-5: var(--ui-orange);
+  --pham-6: var(--ui-rose);
+  --pham-7: #ff9187;
+  --pham-8: #e3bbff;
+}
+
+:is(.bnv-pham, .ten-vat).pham-8 {
+  background-image: linear-gradient(90deg, var(--pham-7), var(--ui-gold), var(--pham-2), var(--pham-3), var(--pham-4), var(--pham-6));
+}
+
+/* Đỡ nét vẽ mực đen, không đảo màu tranh và chân dung. */
+:where(.vat-anh, .bnv-anh) {
+  background-color: #eddfc6;
+  border-radius: 12%;
+}
+
+/* Các vùng còn dùng màu giấy sáng hoặc mực tối cố định trong bản gốc. */
+.mo-dau, #tai:not(.tren-tranh), .boot-cover {
+  background: radial-gradient(ellipse at 50% 38%, var(--ui-surface), var(--ui-paper) 75%);
+  color: var(--ui-ink);
+}
+
+.mo-dau-mat-troi {
+  background: radial-gradient(circle, rgba(var(--ui-gold-rgb), .4), rgba(var(--ui-gold-rgb), .23) 60%, transparent 72%);
+}
+
+.mo-dau-nut:hover:not(:disabled), .mo-dau-nut:focus-visible,
+:root :is([data-ui="button_primary"], .nut-chinh):hover:not(:disabled) {
+  color: var(--ui-paper);
+  background: var(--ui-ink);
+  border-color: var(--ui-accent);
+  box-shadow: inset 0 0 0 2px var(--ui-ink), inset 0 0 0 3px var(--ui-paper), 0 2px 8px rgba(var(--ui-accent-rgb), .3);
+}
+
+.hud-vung-chip small, .hud-encounter ol.hud-ds-loai .hud-phu,
+.hud-khung.co-tranh .hud-noi-ta .hud-phu, .hud-khung.co-tranh .hud-noi-dau .hud-phu,
+.hud-khung.co-tranh .hud-noi-dau .hud-noi-gon:not(:hover) {
+  color: var(--ui-ink-soft);
+}
+
+.phu-chip, .fam-badge, .fam-pair-mark, .ql-cham,
+:is(.ql-chuyen, .ql-thanh-land, .ql-doan) button.on,
+.ql-thanh-land button.on .ql-the-tom, .kd-xuong .ql-doan button.on small {
+  color: var(--ui-paper);
+}

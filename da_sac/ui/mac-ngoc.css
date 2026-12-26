@@ -1,0 +1,12 @@
+:root {
+  --ui-paper-rgb: 16, 31, 32;
+  --ui-surface-rgb: 34, 55, 55;
+  --ui-ink-rgb: 234, 244, 232;
+  --ui-ink-soft-rgb: 180, 206, 197;
+  --ui-muted-rgb: 152, 178, 171;
+  --ui-accent-rgb: 124, 225, 202;
+  --ui-gold-rgb: 244, 205, 133;
+  --ui-jade-rgb: 163, 224, 147;
+  --ui-orange-rgb: 255, 179, 117;
+  --ui-rose-rgb: 255, 166, 184;
+}
