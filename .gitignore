@@ -1,0 +1,24 @@
+# Chỉ quản lý mã của máy chủ. Không thêm dữ liệu riêng của host.
+/*
+!/.gitignore
+!/README.md
+!/index.js
+!/accounts.cjs
+!/chat.cjs
+!/party.cjs
+!/ranking.cjs
+!/room.cjs
+!/server.cjs
+!/simulation.cjs
+!/trade.cjs
+!/package.json
+!/package-lock.json
+!/runtime/
+/runtime/*
+!/runtime/package.json
+!/runtime/main.js
+!/runtime/commands.js
+!/runtime/mission.js
+!/runtime/addons/
+/runtime/addons/*
+!/runtime/addons/linh-dien.js

@@ -1,0 +1,361 @@
+const { ranking, snapshot } = require('./ranking.cjs');
+const createParty = require('./party.cjs');
+const createTrade = require('./trade.cjs');
+const { accounts, validAccounts, loginKey, rememberDevice } = require('./accounts.cjs');
+const spawn = 'slot.0200'; // Ngân Mộc Lý, thôn khởi đầu trên bản đồ gốc.
+const events = ['world.tong_mon_tuyen_do', 'world.dai_hoi_dau_gia', 'world.quy_thi', 'world.le_te_quan', 'world.ruoc_than'];
+const text = (s, max) => typeof s === 'string' && s.trim() && s.length <= max && !/[\x00-\x1f\x7f]/.test(s);
+const site = s => text(s, 128) && !Object.hasOwn(Object.prototype, s);
+const originOK = origin => !origin || /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(origin);
+const fresh = () => ({ season: 3, id: crypto.randomUUID(), spawn, year: 1, sites: [], veins: {} });
+const uuid = value => typeof value === 'string' && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(value);
+const pick = items => items[Math.floor(Math.random() * items.length)];
+const rollIndex = n => Number.isInteger(n) && n >= 0 && n <= 9999;
+function drawBirth() {
+  const gender = Math.random() < 0.5 ? 'nam' : 'nu';
+  const family = pick(['Đỗ', 'Ngô', 'Phạm', 'Vũ', 'Nguyễn', 'Trần', 'Mai', 'Lý', 'Lê', 'Đặng', 'Hồ', 'Bùi']);
+  const middle = pick(['Thanh', 'Nhật', 'Minh', 'Hải', 'Bảo', 'Khánh', 'Hoài', 'Ngọc', 'Thiên', 'Vân']);
+  const given = pick(gender === 'nam' ? ['Phong', 'Quân', 'Dương', 'Lâm', 'Long', 'Sơn', 'Huy', 'Kiên', 'Tuấn', 'Khang'] :
+    ['Hà', 'Nguyệt', 'Linh', 'An', 'Lan', 'Vy', 'Trâm', 'Trang', 'Châu', 'Thư']);
+  return { seed: `dt3:${crypto.randomUUID()}`, gender, name: `${family} ${middle} ${given}` };
+}
+const validEvent = e => e && events.includes(e.id) && site(e.slot);
+const maxPacket = 32 * 1024;
+const validPool = pool => Array.isArray(pool) && pool.length && pool.length <= 1000 && pool.every(validEvent);
+function validWorld(w) {
+  return w && w.season === 3 && uuid(w.id) && Number.isSafeInteger(w.year) && w.year >= 1 &&
+    w.spawn === spawn && text(w.map, 180) && text(w.version, 80) && validEvent(w.event) && validPool(w.pool) &&
+    validAccounts(w.accounts, uuid) && (w.eventAt === undefined || Number.isSafeInteger(w.eventAt)) &&
+    Array.isArray(w.sites) && w.sites.every(site) && w.veins && !Array.isArray(w.veins) && typeof w.veins === 'object' &&
+    Object.entries(w.veins).every(([slot, level]) => site(slot) && Number.isInteger(level) && level >= 0 && level <= 5) &&
+    w.records && typeof w.records === 'object' && !Array.isArray(w.records) && Object.entries(w.records).every(([key, record]) =>
+      uuid(key) && record && Array.isArray(record.flags) && Number.isInteger(record.points) &&
+      typeof record.birth?.seed === 'string' && record.birth.seed.startsWith('dt3:') && uuid(record.birth.seed.slice(4)) &&
+      ['nam', 'nu'].includes(record.birth.gender) && record.birth.name === record.first?.name &&
+      (record.birth.rootRoll === undefined && record.birth.bodyRoll === undefined || rollIndex(record.birth.rootRoll) && rollIndex(record.birth.bodyRoll)) &&
+      (record.deaths === undefined || Number.isSafeInteger(record.deaths) && record.deaths >= 0) &&
+      (record.rebirths === undefined || Number.isSafeInteger(record.rebirths) && record.rebirths >= 0 && record.rebirths <= (record.deaths ?? 0)) &&
+      (record.dead === undefined || record.dead === true && record.deaths > (record.rebirths ?? 0)) &&
+      (record.hosted === undefined || record.hosted === true) && snapshot(record.profile, text, site) && snapshot(record.first, text, site)) && createTrade.validTrades(w.trades, w.records);
+}
+function room({ world, save, chatOptions, characters, engine }) {
+  const capacity = 50, period = 30 * 60 * 1000;
+  const players = new Map(), sessions = new Map();
+  let serial = 0, rosterTimer, clockTimer;
+  const board = ranking(world, players, save, broadcast);
+  const chat = require('./chat.cjs')({send,broadcast,text,...chatOptions});
+  const authenticate = accounts(world,save);
+  if (!world.map) {
+    const pool = engine.pool(events);
+    if (!validPool(pool)) throw Error('Không tìm được sự kiện trên bản đồ.');
+    Object.assign(world,{map:engine.map,version:engine.version,pool,event:pick(pool)});
+  }
+  if (world.map !== engine.map || world.version !== engine.version) throw Error(`Thế giới ${world.version} (${world.map}) không khớp game ${engine.version} (${engine.map}).`);
+  world.eventAt ??= Date.now() + period;
+  const keyOf = ws => sessions.get(ws).life;
+  const profileOf = ws => world.records[keyOf(ws)].profile;
+  const gameOf = ws => {
+    const game = sessions.get(ws).game;
+    engine.activate(game);
+    return game;
+  };
+  const context = { players, world, send, broadcast, save, keyOf, profileOf, gameOf, engine, publish };
+  const occupied = ws => players.get(ws)?.ready || board.busy();
+  const party = createParty({...context, blocked:ws=>occupied(ws)||trade.busy(ws)});
+  const trade = createTrade({...context, blocked:ws=>occupied(ws)||party.busy(ws)});
+  function send(ws,msg) {
+    if (ws.readyState !== 1) return;
+    if (ws.bufferedAmount > 8*1024*1024) return ws.close(4006,'Kết nối quá chậm.');
+    ws.send(typeof msg === 'string' ? msg : JSON.stringify(msg));
+  }
+  function broadcast(msg,except) {
+    const data = JSON.stringify(msg);
+    for (const client of players.keys()) if (client !== except) send(client,data);
+  }
+  function roster() {
+    rosterTimer ??= setTimeout(()=>{
+      rosterTimer = undefined;
+      broadcast({type:'players',players:[...players.values()]});
+    },100);
+  }
+  function note(line) { broadcast({type:'line',line}); }
+  function locate(slot) {
+    if (world.sites.includes(slot) || world.sites.length >= 10000) return;
+    world.sites.push(slot);
+    save();
+    for (const ws of players.keys()) {
+      if (players.get(ws).slot === slot) continue;
+      const game = gameOf(ws), before = game.state.run;
+      engine.sync(game,world);
+      if (before !== game.state.run) publish(ws);
+    }
+  }
+  function calendar() {
+    clearTimeout(clockTimer);
+    const now = Date.now();
+    if (world.eventAt <= now) {
+      world.eventAt += (1 + Math.floor((now-world.eventAt)/period))*period;
+      world.event = pick(world.pool);
+      save();
+      broadcast({type:'calendar',event:world.event,eventAt:world.eventAt,now});
+      for (const ws of players.keys()) {
+        engine.sync(gameOf(ws),world);
+        publish(ws);
+      }
+    }
+    if (players.size) clockTimer = setTimeout(calendar,Math.max(1,world.eventAt-now));
+  }
+  function snapshotOf(game) {
+    const {run,meta,summary,realmSummary,realmOpportunityNotice,error} = game.state;
+    return {run,meta,summary,realmSummary,realmOpportunityNotice,error};
+  }
+  function store(ws,game,p) {
+    const {run,meta} = game.state;
+    try { characters.put(run.seed,{run,meta,profile:p}); }
+    catch (error) {
+      console.error('Lỗi ghi nhân vật:',error.message);
+      ws.close(4011,'Không ghi được nhân vật trên host.');
+      return false;
+    }
+    return true;
+  }
+  function publish(ws,seq) {
+    const game = gameOf(ws), r = game.state.run, p = engine.profile(r), me = players.get(ws);
+    if (r.ketThuc) {
+      board.death(keyOf(ws),r.seed,p);
+      send(ws,{type:'state',data:snapshotOf(game),seq});
+      leave(ws);
+      ws.close(4010,'Kiếp đã kết thúc. Đăng nhập để trùng sinh.');
+      return false;
+    }
+    if (!store(ws,game,p)) return false;
+    board.move(ws,p);
+    const moved = me.slot !== p.slot;
+    Object.assign(me,{slot:p.slot,realm:p.realm,xp:p.xp,time:p.time});
+    if (moved) party.move(ws);
+    send(ws,{type:'state',data:snapshotOf(game),seq});
+    roster();
+    return true;
+  }
+  function prepare(ws,s) {
+    const old = world.records[s.life];
+    let data;
+    if (s.draft) {
+      const d = s.draft;
+      data = engine.birth(d,world.id,s.life,spawn);
+      const {seed,name,gender,rootRoll,bodyRoll} = d;
+      s.birth = {seed,name,gender,rootRoll,bodyRoll};
+      delete s.draft;
+    } else {
+      s.birth = old.birth;
+      data = engine.upgrade(characters.get(old.birth.seed));
+      const r = data?.run, tag = r?.modData?.dong_tu?.multiplayer;
+      if (!r || r.ketThuc || r.seed !== old.birth.seed || tag?.id !== world.id || tag.playerKey !== s.life || r.nhanVat.ten !== old.birth.name) {
+        return ws.close(4011,'Bản lưu trên host không khớp. Báo chủ máy kiểm tra nhan-vat-goc.');
+      }
+    }
+    const game = s.game = engine.create();
+    engine.activate(game);
+    game.store.setState({run:data.run,meta:data.meta});
+    engine.sync(game,world);
+    s.phase = 'join';
+    send(ws,{type:'birth',...s.birth,save:snapshotOf(game),life:s.life});
+  }
+  async function authorize(ws,s,msg) {
+    s.phase = 'authenticating';
+    try {
+      const account = await authenticate(msg,()=>sessions.get(ws) === s && ws.readyState === 1,s);
+      if (!account) return;
+      if ([...sessions.values()].some(other=>other.life === account.life)) return ws.close(4007,'Tài khoản đang online.');
+      if (s.deviceLogin && msg.proof === undefined) {
+        const remaining = rememberDevice(world.accounts[account.name],msg.device,save);
+        send(ws,{type:'remembered',remaining});
+      }
+      Object.assign(s,account);
+      const old = world.records[s.life];
+      calendar();
+      if (old && !old.dead) return prepare(ws,s);
+      const user = world.accounts[s.name];
+      s.draft = engine.draft(user.draft ?? drawBirth());
+      if (!user.draft) saveDraft(s);
+      s.phase = 'design';
+      send(ws,{type:'design',preview:engine.preview(s.draft),rebirth:!!old?.dead});
+    } catch (err) {
+      if (s.life) { console.error('Nạp nhân vật:',err.message); return ws.close(4011,'Không nạp được nhân vật máy chủ.'); }
+      if (ws.readyState === 1) ws.close(4001,err.message);
+    }
+  }
+  function saveDraft(s) {
+    const {seed,name,gender,root,body,rootRoll,bodyRoll} = s.draft;
+    world.accounts[s.name].draft = {seed,name,gender,root,bodyId:body.id,rootRoll,bodyRoll};
+    save();
+  }
+  function join(ws,msg) {
+    if (players.size >= capacity) return ws.close(4002,'Thế giới đã đầy.');
+    const s = sessions.get(ws);
+    if (!s) {
+      if (msg.type !== 'hello' || msg.protocol !== 8) return ws.close(4003,'Cần Đồng Tu 3.5.');
+      if (msg.version !== world.version) return ws.close(4005,`Máy chủ dùng game ${world.version}. Cần cùng phiên bản game.`);
+      if (msg.map !== world.map) return ws.close(4005,`Cần bản đồ gốc ${world.map}. Tắt mod đổi bản đồ rồi tải lại.`);
+      if (msg.world && msg.world !== world.id) return ws.close(4005,'Máy chủ đã đổi thế giới. Kiểm tra địa chỉ và nhập lại mật khẩu.');
+      const session = {phase:'auth',protect:msg.protect===true,deviceLogin:msg.deviceLogin===true};
+      sessions.set(ws,session);
+      if (session.protect || session.deviceLogin) session.nonce = crypto.randomUUID();
+      if (session.protect) {
+        session.phase = 'key';
+        return loginKey().then(key => {
+          if (sessions.get(ws) !== session) return;
+          session.phase = 'auth';
+          send(ws,{type:'world',id:world.id,nonce:session.nonce,key});
+        }, () => ws.close(4011,'Không thể tạo khóa đăng nhập.'));
+      }
+      return send(ws,{type:'world',id:world.id,nonce:session.nonce});
+    }
+    if (s.phase === 'auth' && msg.type === 'auth') return authorize(ws,s,msg);
+    if (s.phase === 'design' && msg.type === 'roll' && ['root','body'].includes(msg.field)) {
+      const preview = engine.preview(s.draft,msg.field,msg.target);
+      if (preview.attempts) saveDraft(s);
+      return send(ws,{type:'roll',field:msg.field,preview});
+    }
+    if (s.phase === 'design' && msg.type === 'create') {
+      if (typeof msg.name === 'string') msg.name = msg.name.normalize('NFC').trim().replace(/ +/g,' ');
+      if (!text(msg.name,32) || !/^[\p{L}\p{M}][\p{L}\p{M} '’-]*$/u.test(msg.name) || !['nam','nu'].includes(msg.gender)) return ws.close(4007,'Tên hoặc giới tính không hợp lệ.');
+      Object.assign(s.draft,{name:msg.name.trim(),gender:msg.gender});
+      return prepare(ws,s);
+    }
+    if (s.phase !== 'join' || msg.type !== 'join') return ws.close(4003,'Sai trình tự đăng nhập.');
+    calendar();
+    const game = gameOf(ws);
+    locate(game.state.run.viTri);
+    engine.activate(game);
+    engine.sync(game,world);
+    const p = engine.profile(game.state.run);
+    if (!store(ws,game,p)) return;
+    delete world.accounts[s.name].draft;
+    board.join(ws,s.life,p,s.birth);
+    const {name,slot,realm,xp,time} = p, id = ++serial;
+    players.set(ws,{id,name,slot,realm,xp,time,ready:false,admin:s.admin});
+    const {season,year,spawn,event,eventAt,map,version,veins} = world;
+    send(ws,{type:'welcome',id,capacity,now:Date.now(),state:{id:world.id,season,year,spawn,veins,event,eventAt,map,version}});
+    send(ws,{type:'state',data:snapshotOf(game)});
+    trade.join(ws);
+    party.join(ws);
+    send(ws,chat.status());
+    calendar();
+    roster();
+    note(`${name} đã vào thế giới.`);
+  }
+  function start(ws,me) {
+    const group = [...players].filter(([client,p])=>p.ready && engine.ready(gameOf(client).state.run));
+    if (!me.ready || group.length<2 || !group.some(([client])=>client===ws)) return send(ws,{type:'line',line:'Cần ít nhất hai người sẵn sàng.'});
+    board.begin(group.map(([,p])=>p));
+    const veins = [], bonuses = new Map();
+    for (const slot of new Set(group.map(([,p])=>p.slot))) {
+      bonuses.set(slot,world.veins[slot]||0);
+      const level = Math.min(5,bonuses.get(slot)+1);
+      world.veins[slot] = level;
+      veins.push({slot,level});
+    }
+    world.year++;
+    for (const [client,p] of group) {
+      p.ready = false;
+      const game = gameOf(client);
+      const done = engine.cultivate(game,bonuses.get(p.slot));
+      engine.sync(game,world);
+      if (publish(client)) board.finish(client,done ? profileOf(client) : undefined);
+    }
+    save();
+    broadcast({type:'round',year:world.year,veins});
+    roster();
+    note(`Lượt ${world.year} · ${group.map(([,p])=>p.name).join(', ')} cùng nhập định.`);
+  }
+  function receive(ws,msg) {
+    if (ws.bridge) return chat.has(ws) ? chat.receive(ws,msg) : chat.accept(ws,msg);
+    const me = players.get(ws);
+    if (!me) return join(ws,msg);
+    switch (msg.type) {
+      case 'exit': return send(ws,{type:'saved'});
+      case 'kick': {
+        if (!me.admin) return send(ws,{type:'line',line:'Chỉ Admin được mời người chơi ra khỏi phòng.'});
+        for (const [client,p] of players) {
+          if (p.id !== msg.id || p.admin) continue;
+          client.close(4012,'Admin đã mời bạn ra khỏi phòng.');
+          return;
+        }
+        return send(ws,{type:'line',line:'Không thể mời người chơi này ra khỏi phòng.'});
+      }
+      case 'act': {
+        if (!Number.isSafeInteger(msg.seq) || msg.seq !== (sessions.get(ws).seq || 0)+1) return ws.close(4003,'Sai lượt hành động.');
+        sessions.get(ws).seq = msg.seq;
+        const game = gameOf(ws);
+        me.ready = false;
+        if (party.fighting(ws) || party.busy(ws) && !party.mission(ws) || trade.busy(ws)) {
+          send(ws,{type:'line',line:'Hoàn tất giao dịch hoặc trận săn trước.'});
+          return send(ws,{type:'state',data:snapshotOf(game),seq:msg.seq});
+        }
+        engine.act(game,msg.name,msg.args,party.mission(ws));
+        if (!game.state.run.ketThuc) {
+          locate(game.state.run.viTri);
+          engine.activate(game);
+          engine.sync(game,world);
+        }
+        if (publish(ws,msg.seq)) party.frame(ws);
+        return;
+      }
+      case 'party': return party.receive(ws,msg);
+      case 'trade': return trade.receive(ws,msg);
+      case 'board': {
+        const rows = board.list(msg.category);
+        if (rows) send(ws,{type:'board',category:msg.category,rows});
+        return;
+      }
+      case 'ready':
+        me.ready = msg.year === world.year && msg.ready === true && !trade.busy(ws) && !party.busy(ws) && engine.ready(gameOf(ws).state.run);
+        return roster();
+      case 'start': if (msg.year === world.year) start(ws,me); return;
+      case 'say':
+        if (!text(msg.text,180)) return;
+        if (msg.channel === 'global') chat.say(ws,me.name,msg.text.trim());
+        else note(`${me.name}: ${msg.text.trim()}`);
+        return;
+      default: ws.close(4003,'Máy chủ chỉ nhận lệnh chơi, không nhận save hoặc chỉ số.');
+    }
+  }
+  function leave(ws) {
+    if (ws.bridge) return chat.leave(ws);
+    const player = players.get(ws);
+    if (player) {
+      trade.leave(ws);
+      party.leave(ws);
+      board.leave(ws);
+      players.delete(ws);
+      roster();
+      if (!players.size) clearTimeout(clockTimer);
+      note(`${player.name} đã rời thế giới.`);
+    }
+    sessions.delete(ws);
+  }
+  function safe(v,depth=0) {
+    if (depth>12) return false;
+    if (typeof v==='number') return Number.isFinite(v) && Math.abs(v)<=Number.MAX_SAFE_INTEGER;
+    if (typeof v==='string') return v.length<=1024 && !Object.hasOwn(Object.prototype,v) && v!=='prototype';
+    if (v && typeof v==='object') return Object.entries(v).every(([k,x])=>!Object.hasOwn(Object.prototype,k) && k!=='prototype' && safe(x,depth+1));
+    return true;
+  }
+  function message(ws,data) {
+    if (ws.readyState !== 1) return;
+    const now = Date.now();
+    if (!ws.since || now-ws.since>=1000) { ws.count=0; ws.since=now; }
+    if (typeof data!=='string' || data.length>maxPacket || ++ws.count>40) return ws.close(4006,'Quá nhiều yêu cầu hoặc sai định dạng.');
+    let msg;
+    try { msg=JSON.parse(data); } catch { return ws.close(4003); }
+    if (!msg || typeof msg.type!=='string' || msg.type==='act' && !safe(msg)) return ws.close(4003);
+    try { return receive(ws,msg); }
+    catch (error) {
+      console.error('Không xử lý được lệnh:',msg.type,error.message);
+      ws.close(4003,'Lệnh không hợp lệ hoặc lỗi xử lý. Hãy đăng nhập lại.');
+    }
+  }
+  return {message,leave,start:chat.start,joined:ws=>players.has(ws)||chat.has(ws)};
+}
+module.exports = { room, originOK, fresh, validWorld, maxPacket };
