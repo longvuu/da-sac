@@ -1,6 +1,6 @@
 # Đồng Tu · longvuu
 
-Đồng Tu 3.6.5 cho **Vạn Kiếp Tu Tiên 0.3.6a** trên máy tính và điện thoại. Nhánh này dành cho người chơi. Bản Bí Thuật và chat mới dùng được với máy chủ Đồng Tu 3.6.3, không cần cập nhật host hoặc tạo lại nhân vật. [Dạ Sắc độc lập ở nhánh main](https://github.com/longvuu/da-sac/tree/main).
+Đồng Tu 3.6.6 cho **Vạn Kiếp Tu Tiên 0.3.6a** trên máy tính và điện thoại. Nhánh này dành cho người chơi. Dùng được với máy chủ Đồng Tu 3.6.3 trở lên; host 3.6.4 giữ nguyên, không cần cập nhật host hoặc tạo lại nhân vật. [Dạ Sắc độc lập ở nhánh main](https://github.com/longvuu/da-sac/tree/main).
 
 Trong **Cấu hình → Mods → Cài mod**, dán đường dẫn dưới đây, xác nhận cài, bật Đồng Tu và tải lại game:
 
@@ -26,7 +26,7 @@ Trong **Nhân vật**, dùng Đạo lữ, Duyên Sự Lục và Tông vụ; Tôn
 
 Mở **PvP trên bản đồ** trong Đồng Tu, chọn đạo hữu cùng vị trí và gửi lời mời giao đấu. Trận chỉ bắt đầu khi bên kia đồng ý. Hai bên chọn hành động theo lượt; có thể nhận thua để kết thúc. Không thể đồng thời làm công, giao dịch, trợ chiến hoặc sẵn sàng đồng tu.
 
-Máy chủ dựng bản sao chiến đấu từ nhân vật đã lưu và xử lý kết quả; không lấy chỉ số tự gửi từ máy khách. Đây là giao hữu: không mất nhân vật, máu thật, vật phẩm hay linh thạch, không dùng vật phẩm tiêu hao. Cần host hỗ trợ PvP; dùng host 3.6.3 với mod người chơi 3.6.5, cùng game 0.3.6a.
+Máy chủ dựng bản sao chiến đấu từ nhân vật đã lưu và xử lý kết quả; không lấy chỉ số tự gửi từ máy khách. Đây là giao hữu: không mất nhân vật, máu thật, vật phẩm hay linh thạch, không dùng vật phẩm tiêu hao. Cần host hỗ trợ PvP; dùng host 3.6.3 trở lên với mod người chơi 3.6.6, cùng game 0.3.6a.
 
 ## Đổi ngoại hình
 
@@ -36,13 +36,15 @@ Mở **Sửa Tạo hình** trong Đồng Tu (hoặc **K → Tạo hình**), ch�
 
 ## Tự kiếm linh thạch
 
-Vào một thôn, trấn, thành hoặc kinh đô, rồi mở **Đồng Tu → Tự kiếm linh thạch**. Chọn mục tiêu tiền công, tối đa 1–100 lượt và ít nhất 5 năm thọ cần giữ, sau đó bấm **Bắt đầu làm công**. Dùng host 3.6.3; không phải bật các chế độ auto của Bí Thuật.
+Vào một thôn, trấn, thành hoặc kinh đô, rồi mở **Đồng Tu → Tự kiếm linh thạch**. Nút nằm ngay cạnh **Dịch Tiên Bí Thuật**, không cần mở menu Hoạt động & tiện ích. Chọn mục tiêu tiền công, tối đa 1–100 lượt và ít nhất 5 năm thọ cần giữ, sau đó bấm **Bắt đầu làm công**. Dùng host 3.6.3; không phải bật các chế độ auto của Bí Thuật.
 
 Đây là công việc mới của Đồng Tu: mỗi lượt tốn **0,5 năm**, tu luyện bằng nửa tốc độ thường; lương gốc như làm thuê trong game, nhân theo cấp thấp hơn giữa nhân vật và công việc tại nơi đó. Máy chủ xét độ khó, trả lương và lưu sau từng lượt. Tiền công không phải lãi ròng: chi phí duy trì, quà tặng và sự kiện năm vẫn chạy.
 
 Tự dừng khi đạt mục tiêu hoặc số lượt, chạm mức thọ cần giữ, bị thương, có sự kiện/thông báo, thao tác khác hoặc mất kết nối. Không làm công khi giao dịch, trợ chiến hay sẵn sàng đồng tu. Không chạy offline, không tự bán đồ, đi đường, đánh quái hoặc đột phá.
 
 ## Giao diện và tiện ích
+
+Bản 3.6.6 sửa nền giấy trắng đi cùng chữ sáng khi dùng bản công khai với Chân Dung cài riêng. Các bảng và phần giấy của cuộn Nhân vật theo đúng bảng màu Dạ Sắc; trục cuộn giữ màu và vân gốc, không bị nhuộm đen. Giữ nguyên tranh, hình nhân vật và các kiểu viền. Chọn **Giấy gốc** vẫn dùng giao diện sáng. Bản công khai chỉ thêm quy tắc phối màu, không kèm mã hoặc ảnh Chân Dung.
 
 Nút **Chat** và **Bí Thuật** nằm trên thanh nhanh. Khi online, bảng Đồng Tu mở vào chat; đạo hữu và tu luyện nằm ở thẻ riêng. Kênh **Thế giới** và **Liên server** giữ nháp riêng khi đổi kênh, đóng/mở bảng hoặc kết nối lại trong phiên game. Nháp không được lưu qua tải lại trang. Có báo tin chưa đọc và nút **Đến mới nhất**; đang đọc tin cũ thì không tự kéo xuống cuối. Mỗi kênh giữ tối đa 80 tin trong phiên, tin nhắn tối đa 180 ký tự. Liên server cần chủ host nối kênh; không kết nối thì vẫn chat được trong Thế giới.
 
