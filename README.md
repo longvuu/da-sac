@@ -1,6 +1,6 @@
 # Đồng Tu · longvuu
 
-Mod cộng đồng cho **Vạn Kiếp Tu Tiên** trên máy tính. Nhánh này dành cho bản người chơi Đồng Tu. [Dạ Sắc độc lập ở nhánh main](https://github.com/longvuu/da-sac/tree/main).
+Đồng Tu 3.6.0 cho **Vạn Kiếp Tu Tiên 0.3.6a** trên máy tính và điện thoại. Nhánh này dành cho người chơi. [Dạ Sắc độc lập ở nhánh main](https://github.com/longvuu/da-sac/tree/main).
 
 Trong **Cấu hình → Mods → Cài mod**, dán đường dẫn dưới đây, xác nhận cài, bật Đồng Tu và tải lại game:
 
@@ -14,12 +14,18 @@ Bản cài bằng link kiểm tra `dong-tu.json` khi mở game. Nếu có phiên
 
 Chọn **Vào Đồng Tu**, nhập địa chỉ và đăng ký hoặc đăng nhập. Dùng `wss://` khi kết nối qua Internet; chỉ dùng `IP:cổng` trực tiếp trên mạng tin cậy. Không lưu tài khoản trên máy dùng chung.
 
+Trên điện thoại, mở [game web](https://van-kiep-tu-tien.vuhaiquan2k1.workers.dev/) cùng phiên bản, cài bằng link trên rồi chọn **Vào Đồng Tu**. Trang HTTPS cần máy chủ `wss://tên-miền:cổng` có chứng chỉ TLS hợp lệ. Không thể dùng cổng WS thường. Rời server trên máy cũ trước khi đổi thiết bị. Nhân vật được tải từ máy chủ, không cần chép save.
+
+Tắt bản rời của Vạn Kiếp Hub, Đa Duyên Đạo Lữ và Tông Môn Mở Rộng. Mở **Đồng Tu → Tiện ích → Mở Hub** để xem danh sách mod. Rời server trước khi thay đổi mod. Trong **Nhân vật**, dùng Đạo lữ, Duyên Sự Lục và Tông vụ; Tông chủ hoặc Lão tổ có thể mở Kho Tông.
+
 ## Ghi công
 
 - **longvuu** — Đồng Tu và [Dạ Sắc](https://github.com/longvuu/da-sac).
 - **Hải Quân** — [Vạn Kiếp Tu Tiên](https://vuhaiquan2001.itch.io/myriad-fates-path-to-immortality), API mod và gói ví dụ.
 - **Minhndt3 · Kỹ Sư Claude** — Trợ Lý VKTT 7.12.4.
-- **Thiên Huyên** — Linh Điền Quản Gia 1.1.0.
+- **Thiên Huyên** — Linh Điền Quản Gia 1.1.0 và Đa Duyên Đạo Lữ 1.5.2 (gồm hình ảnh).
+- **Kdarknessk** — Vạn Kiếp Hub 1.1.3.
+- **ChatGPT** — Tông Môn Mở Rộng 0.7.11, bản tích hợp 0.7.12.
 - **Mèo Lão Tổ · Group Vạn Kiếp Tu Tiên** — [Hỗ Trợ Tân Thủ / Trợ Lý Mèo](https://github.com/anhluanqn1992-star/vktt-mod) 5.6.6.
 - **Julytus** — [Chân Dung / Quỷ Cốc Dị Dung](https://github.com/Julytus/Myriad-Fates-Mod/tree/chan-dung-tao-hinh), tham khảo cách cập nhật qua màn Mods. Không phân phối lại hình ảnh.
 - Tham khảo trong các bản trước: **Nam Việt Modding** — Nam Việt Tu Tiên; **Thái Bình Dương · Diệt Thiên Đạo (kỹ năng 3D)** — Vạn Kiếp Họa Đồ Giám.
