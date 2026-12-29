@@ -1,6 +1,6 @@
 # Đồng Tu · longvuu
 
-Đồng Tu 3.6.0 cho **Vạn Kiếp Tu Tiên 0.3.6a** trên máy tính và điện thoại. Nhánh này dành cho người chơi. [Dạ Sắc độc lập ở nhánh main](https://github.com/longvuu/da-sac/tree/main).
+Đồng Tu 3.6.1 cho **Vạn Kiếp Tu Tiên 0.3.6a** trên máy tính và điện thoại. Nhánh này dành cho người chơi. [Dạ Sắc độc lập ở nhánh main](https://github.com/longvuu/da-sac/tree/main).
 
 Trong **Cấu hình → Mods → Cài mod**, dán đường dẫn dưới đây, xác nhận cài, bật Đồng Tu và tải lại game:
 
@@ -17,6 +17,18 @@ Chọn **Vào Đồng Tu**, nhập địa chỉ và đăng ký hoặc đăng nh�
 Trên điện thoại, mở [game web](https://van-kiep-tu-tien.vuhaiquan2k1.workers.dev/) cùng phiên bản, cài bằng link trên rồi chọn **Vào Đồng Tu**. Trang HTTPS cần máy chủ `wss://tên-miền:cổng` có chứng chỉ TLS hợp lệ. Không thể dùng cổng WS thường. Rời server trên máy cũ trước khi đổi thiết bị. Nhân vật được tải từ máy chủ, không cần chép save.
 
 Tắt bản rời của Vạn Kiếp Hub, Đa Duyên Đạo Lữ và Tông Môn Mở Rộng. Mở **Đồng Tu → Tiện ích → Mở Hub** để xem danh sách mod. Rời server trước khi thay đổi mod. Trong **Nhân vật**, dùng Đạo lữ, Duyên Sự Lục và Tông vụ; Tông chủ hoặc Lão tổ có thể mở Kho Tông.
+
+## Tự kiếm linh thạch
+
+Vào một thôn, trấn, thành hoặc kinh đô, rồi mở **Đồng Tu → Tự kiếm linh thạch**. Chọn mục tiêu tiền công, tối đa 1–100 lượt và ít nhất 5 năm thọ cần giữ, sau đó bấm **Bắt đầu làm công**. Cần host 3.6.1; không phải bật các chế độ auto của Trợ Lý VKTT.
+
+Đây là công việc mới của Đồng Tu: mỗi lượt tốn **0,5 năm**, tu luyện bằng nửa tốc độ thường; lương gốc như làm thuê trong game, nhân theo cấp thấp hơn giữa nhân vật và công việc tại nơi đó. Máy chủ xét độ khó, trả lương và lưu sau từng lượt. Tiền công không phải lãi ròng: chi phí duy trì, quà tặng và sự kiện năm vẫn chạy.
+
+Tự dừng khi đạt mục tiêu hoặc số lượt, chạm mức thọ cần giữ, bị thương, có sự kiện/thông báo, thao tác khác hoặc mất kết nối. Không làm công khi giao dịch, trợ chiến hay sẵn sàng đồng tu. Không chạy offline, không tự bán đồ, đi đường, đánh quái hoặc đột phá.
+
+## Giao diện Đạo Lữ
+
+Bản 3.6.1 sửa chữ khó đọc trong khung truyện: lựa chọn, tên cảnh, thanh Duyên và nút Xem / Hồi ức / Tua dùng nền và chữ cùng bảng màu. Áp dụng cả khi rê chuột hoặc dùng bàn phím, hỗ trợ Dạ Sắc và Giấy gốc; không đổi tranh và chân dung.
 
 ## Ghi công
 
