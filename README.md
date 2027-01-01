@@ -1,8 +1,8 @@
 # Đồng Tu · longvuu
 
-Đồng Tu **3.6.14** cho **Vạn Kiếp Tu Tiên 0.3.7b** trên máy tính và điện thoại. Nhánh này dành cho người chơi. **Cập nhật cả client và host lên 3.6.14**, dùng cùng bản game. Giữ nguyên nhân vật, tài khoản và thế giới; host tự sao lưu trước khi chuyển từ game cũ. [Dạ Sắc độc lập ở nhánh main](https://github.com/longvuu/da-sac/tree/main).
+Đồng Tu **3.6.16** cho **Vạn Kiếp Tu Tiên 0.3.7c** trên máy tính và điện thoại. Nhánh này dành cho người chơi. **Cập nhật cả client và host lên 3.6.16**, dùng cùng bản game. Giữ nguyên nhân vật, tài khoản và thế giới; host tự sao lưu trước khi chuyển từ game cũ. [Dạ Sắc độc lập ở nhánh main](https://github.com/longvuu/da-sac/tree/main).
 
-Bản 3.6.14 cập nhật cho game 0.3.7b và đồng bộ Bảng tiếp tế mới: giao hàng theo giá bảng, giá tiệm hoặc bán bên kia bằng luật game trên host. Host tự sao lưu khi chuyển từ 0.3.7a; giữ tài khoản, nhân vật, ngự linh và tiến độ. Cần cập nhật cả mod người chơi và gói runtime máy chủ.
+Bản 3.6.16 cập nhật runtime và dữ liệu cho game 0.3.7c (build 2027-01-01T08:47:17Z-622842cf6). Giữ bản vá khôi phục chữ nhật ký, thông báo và nhiệm vụ sau khi nhận JSON từ host, tránh lỗi giao diện lúc vào phòng. Cần cập nhật cả mod người chơi và runtime máy chủ. Host sao lưu trước khi chuyển từ 0.3.7b hoặc các bản cũ hơn; giữ tài khoản, nhân vật, ngự linh và tiến độ.
 
 Trợ lý săn tự động chờ game tính xong độ nguy hiểm trước khi chọn. Bí Thuật tính theo giới hạn đan: tối đa 3 loại, trong đó tối đa 2 loại cộng tỉ lệ. Nếu báo thiếu sự kiện, kiểm tra bản game và bật đủ mod nội dung như host trước khi vào lại. Không cần xóa kiếp.
 
@@ -30,7 +30,7 @@ Trong **Nhân vật**, dùng Đạo lữ, Duyên Sự Lục và Tông vụ; Tôn
 
 Mở **PvP trên bản đồ** trong Đồng Tu, chọn đạo hữu cùng vị trí và gửi lời mời giao đấu. Trận chỉ bắt đầu khi bên kia đồng ý. Hai bên chọn hành động theo lượt; có thể nhận thua để kết thúc. Không thể đồng thời tự mua bán, giao dịch, trợ chiến hoặc sẵn sàng đồng tu.
 
-Máy chủ dựng bản sao chiến đấu từ nhân vật đã lưu và xử lý kết quả; không lấy chỉ số tự gửi từ máy khách. Đây là giao hữu: không mất nhân vật, máu thật, vật phẩm hay linh thạch, không dùng vật phẩm tiêu hao. Dùng host và mod người chơi 3.6.14, cùng game 0.3.7b.
+Máy chủ dựng bản sao chiến đấu từ nhân vật đã lưu và xử lý kết quả; không lấy chỉ số tự gửi từ máy khách. Đây là giao hữu: không mất nhân vật, máu thật, vật phẩm hay linh thạch, không dùng vật phẩm tiêu hao. Dùng host và mod người chơi 3.6.16, cùng game 0.3.7c.
 
 ## Đổi ngoại hình
 
@@ -40,7 +40,7 @@ Mở **Sửa Tạo hình** trong Đồng Tu (hoặc **K → Tạo hình**), ch�
 
 ## Tự mua bán chênh lệch
 
-Đăng nhập host 3.6.14 rồi mở **Đồng Tu → Tự mua bán**. Mặc định là **Kiếm tiền nhanh**: chỉ đặt mục tiêu lãi rồi bấm **Bắt đầu kiếm tiền**. Chế độ này chạy tối đa 5 chuyến, dùng tối đa 60% số dư mỗi chuyến, giữ lại 100 linh thạch khi mua và 15 năm thọ; vẫn cần có vốn và không bảo đảm tìm được chuyến lời. Chọn **Tùy chỉnh** để đặt đầy đủ phạm vi đi mua/bán, vốn được dùng, số linh thạch và thọ nguyên cần giữ, lãi tối thiểu, giới hạn hàng mỗi chuyến và số chuyến. Đổi qua lại hai chế độ không xóa các ô tùy chỉnh đang nhập. Máy chủ dò chuyến mua rẻ ở tiệm này, bán có lời ở tiệm khác theo giá và độ ngập chợ của game, tương tự Auto Buôn Bán của Trợ Lý VKTT 7.12.4.
+Đăng nhập host 3.6.16 rồi mở **Đồng Tu → Tự mua bán**. Mặc định là **Kiếm tiền nhanh**: chỉ đặt mục tiêu lãi rồi bấm **Bắt đầu kiếm tiền**. Chế độ này chạy tối đa 5 chuyến, dùng tối đa 60% số dư mỗi chuyến, giữ lại 100 linh thạch khi mua và 15 năm thọ; vẫn cần có vốn và không bảo đảm tìm được chuyến lời. Chọn **Tùy chỉnh** để đặt đầy đủ phạm vi đi mua/bán, vốn được dùng, số linh thạch và thọ nguyên cần giữ, lãi tối thiểu, giới hạn hàng mỗi chuyến và số chuyến. Đổi qua lại hai chế độ không xóa các ô tùy chỉnh đang nhập. Máy chủ dò chuyến mua rẻ ở tiệm này, bán có lời ở tiệm khác theo giá và độ ngập chợ của game, tương tự Auto Buôn Bán của Trợ Lý VKTT 7.12.4.
 
 Giá khi dò chỉ là ước tính. Máy chủ kiểm lại giá và hàng tồn khi tới tiệm; chỉ bán phần hàng auto vừa mua, không bán đồ cũ trong túi. Nếu bên mua từ chối hoặc giá xuống dưới vốn, giữ hàng và tìm nơi bán khác trong phạm vi. Đi đường vẫn tốn thời gian và chịu các biến cố của game; lợi nhuận hàng không bao gồm chi phí duy trì khi đi đường.
 
@@ -48,7 +48,7 @@ Gặp trận đánh, biến cố cần lựa chọn, thiếu vốn/chỗ túi/th
 
 ## Giao diện và tiện ích
 
-Bản 3.6.8 làm lại phân cấp màn Nhân vật: chân dung có khu vực riêng, tên và cảnh giới rõ hơn, nhóm chỉ số có nền nhẹ và khoảng cách dễ đọc. Túi đồ và Kinh lịch bỏ viền đá trắng chói; giữ hình nhân vật và trục cuộn. Bí Thuật, Đạo lữ, Duyên Sự Lục, Tông môn và Linh điền được chỉnh lại thẻ nội dung, điều khiển và bố cục màn nhỏ. Các chỉnh sửa giao diện này được giữ trong 3.6.14; lần nâng game lên 0.3.7b cần cập nhật cả host, không tạo lại dữ liệu. Giữ thiết kế bảng Đồng Tu/chat nền liền, ít khung nút và không lấy viền giấy sáng của bảng mod. Giữ bản sửa nền giấy trắng đi cùng chữ sáng khi dùng Chân Dung cài riêng. Các bảng và phần giấy của cuộn Nhân vật theo đúng bảng màu Dạ Sắc; trục cuộn giữ màu và vân gốc, không bị nhuộm đen. Giữ nguyên tranh, hình nhân vật và trục cuộn; khung con dùng viền mỏng theo bảng màu. Chọn **Giấy gốc** vẫn dùng giao diện sáng. Bản công khai chỉ thêm quy tắc phối màu, không kèm mã hoặc ảnh Chân Dung.
+Bản 3.6.8 làm lại phân cấp màn Nhân vật: chân dung có khu vực riêng, tên và cảnh giới rõ hơn, nhóm chỉ số có nền nhẹ và khoảng cách dễ đọc. Túi đồ và Kinh lịch bỏ viền đá trắng chói; giữ hình nhân vật và trục cuộn. Bí Thuật, Đạo lữ, Duyên Sự Lục, Tông môn và Linh điền được chỉnh lại thẻ nội dung, điều khiển và bố cục màn nhỏ. Các chỉnh sửa giao diện này được giữ trong 3.6.16; lần nâng game lên 0.3.7c cần cập nhật cả host, không tạo lại dữ liệu. Giữ thiết kế bảng Đồng Tu/chat nền liền, ít khung nút và không lấy viền giấy sáng của bảng mod. Giữ bản sửa nền giấy trắng đi cùng chữ sáng khi dùng Chân Dung cài riêng. Các bảng và phần giấy của cuộn Nhân vật theo đúng bảng màu Dạ Sắc; trục cuộn giữ màu và vân gốc, không bị nhuộm đen. Giữ nguyên tranh, hình nhân vật và trục cuộn; khung con dùng viền mỏng theo bảng màu. Chọn **Giấy gốc** vẫn dùng giao diện sáng. Bản công khai chỉ thêm quy tắc phối màu, không kèm mã hoặc ảnh Chân Dung.
 
 Nút **Chat** và **Bí Thuật** nằm trên thanh nhanh. Khi online, bảng Đồng Tu mở vào chat; đạo hữu và tu luyện nằm ở thẻ riêng. Kênh **Thế giới** và **Liên server** giữ nháp riêng khi đổi kênh, đóng/mở bảng hoặc kết nối lại trong phiên game. Nháp không được lưu qua tải lại trang. Có báo tin chưa đọc và nút **Đến mới nhất**; đang đọc tin cũ thì không tự kéo xuống cuối. Mỗi kênh giữ tối đa 80 tin trong phiên, tin nhắn tối đa 180 ký tự. Liên server cần chủ host nối kênh; không kết nối thì vẫn chat được trong Thế giới.
 
